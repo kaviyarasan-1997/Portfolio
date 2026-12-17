@@ -1,213 +1,55 @@
-// ==========================================
-// 1. MOBILE RESPONSIVE HAMBURGER MENU NAVIGATION
-// ==========================================
-function mostrarOcultarMenu() {
-    const nav = document.getElementById("nav");
-    const menuIcon = document.getElementById("menu-icon");
-    
-    if (nav.classList.contains("responsive")) {
-        nav.classList.remove("responsive");
-        menuIcon.className = "fas fa-bars";
-    } else {
-        nav.classList.add("responsive");
-        menuIcon.className = "fas fa-xmark"; // Requires FontAwesome 6
-    }
+// Edit these lists to add skills and projects. level = bar width (%).
+const skills=[['HTML & CSS','Front end','html5',95],['JavaScript','Front end','js',85],['Firebase','Data','database',80],['GitHub / Deployment','Delivery','github',90],['UI/UX Design','Design','pen-nib',75]];
+// Replace placeholders with real work. image, demo and source are optional.
+const categories=['Web Development','AI & Automation','Android Applications','UI/UX Design','Experimental Projects'];
+const projects=[
+ {title:'Enterprise App',cat:0},{title:'Firebase Core Engine',cat:0},{title:'Automated AI System',cat:1},{title:'Cinematic UI Variant',cat:3}
+].map(p=>({description:'Project details coming soon.',stack:'To be added',image:'',demo:'',source:'',...p}));
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('#skillGrid').innerHTML=skills.map(([n,g,i,l])=>`<article class="card"><i class="${['html5','js','github'].includes(i)?'fab':'fas'} fa-${i}"></i><h3>${n}</h3><p>${g}</p><div class="bar" role="img" aria-label="${n}: ${l}%"><span style="--w:${l}%"></span></div></article>`).join('');
+
+const picture=p=>p.image?`<img src="${p.image}" alt="${p.title}" loading="lazy">`:'<div class="ph mono">Preview coming soon</div>';
+function show(f){
+  const list=projects.filter(p=>f<0||p.cat===f);
+  $('#projectGrid').innerHTML=list.map(p=>`<button class="card" data-i="${projects.indexOf(p)}">${picture(p)}<h3>${p.title}</h3><p>${categories[p.cat]}</p></button>`).join('')||'<p>No projects in this category yet.</p>';
+}
+['All',...categories].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.className=i?'':'active';b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.toggle('active',x===b));show(i-1)};$('#filters').append(b)});
+show(-1);
+$('#projectGrid').onclick=e=>{const c=e.target.closest('[data-i]');if(!c)return;const p=projects[c.dataset.i];
+  const link=(u,t)=>u?`<a class="btn" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a> `:'';
+  $('#modalBody').innerHTML=`${picture(p)}<h3>${p.title}</h3><p>${p.description}</p><p class="mono">${p.stack}</p>${link(p.demo,'Live demo')}${link(p.source,'Source code')}`;$('#modal').showModal()};
+
+const menu=$('#menu'),nav=$('#nav');
+const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));nav.onclick=()=>setMenu(false);
+addEventListener('keydown',e=>e.key==='Escape'&&setMenu(false));
+
+const theme=l=>{document.body.classList.toggle('light-mode',l);document.body.classList.toggle('dark-mode',!l)};
+try{theme(localStorage.theme==='light')}catch{}
+$('#theme').onclick=()=>{const l=!document.body.classList.contains('light-mode');theme(l);try{localStorage.theme=l?'light':'dark'}catch{}};
+
+const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');reveal.unobserve(e.target)}}),{threshold:.08});
+$$('#about .split,#skillGrid,#services .grid,#form').forEach(el=>{el.classList.add('reveal');reveal.observe(el)});
+const spy=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&$$('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))),{rootMargin:'-45% 0px -50%'});
+$$('main section').forEach(s=>spy.observe(s));
+addEventListener('scroll',()=>$('#progress').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight||1)})`,{passive:true});
+addEventListener('pointermove',e=>$('#cursor').style.transform=`translate(${e.clientX}px,${e.clientY}px)`);
+
+const tick=()=>$('#clock').textContent=' '+new Date().toLocaleTimeString();tick();setInterval(tick,1000);
+if(!still){
+  const roles=['Web application developer','AI and automation explorer','UI/UX developer','Creative problem solver'];let r=0;
+  setInterval(()=>$('#role').textContent=roles[++r%roles.length],2600);
+  const c=$('#energyCanvas'),x=c.getContext('2d');
+  const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',size);
+  const dots=Array.from({length:innerWidth<768?25:55},()=>[Math.random()*innerWidth,Math.random()*innerHeight,.1+Math.random()*.3]);
+  (function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#ff7a2f88';dots.forEach(d=>{d[1]=(d[1]-d[2]+c.height)%c.height;x.fillRect(d[0],d[1],2,2)});requestAnimationFrame(draw)})();
 }
 
-function seleccionar() {
-    // Hide menu stack instantly once a navigation item hyperlink anchor link gets clicked
-    const nav = document.getElementById("nav");
-    const menuIcon = document.getElementById("menu-icon");
-    nav.classList.remove("responsive");
-    menuIcon.className = "fas fa-bars";
-}
-
-// ==========================================
-// 2. DAY/NIGHT THEME SLIDER SYSTEM
-// ==========================================
-function toggleTheme(checkbox) {
-    if (checkbox.checked) {
-        document.body.classList.remove("dark-mode");
-        document.body.classList.add("light-mode");
-    } else {
-        document.body.classList.remove("light-mode");
-        document.body.classList.add("dark-mode");
-    }
-}
-
-// ==========================================
-// 3. SKILLS ANIMATION LAYER (SCROLL MONITOR)
-// ==========================================
-function efectoHabilidades() {
-    const skillsSection = document.getElementById("skills");
-    if (!skillsSection) return;
-    
-    const targetPosition = skillsSection.getBoundingClientRect().top;
-    const screenPosition = window.innerHeight / 1.2;
-    
-    if (targetPosition < screenPosition) {
-        document.querySelectorAll(".progreso").forEach(bar => {
-            bar.classList.add("active");
-        });
-    }
-}
-window.addEventListener("scroll", efectoHabilidades);
-window.addEventListener("load", efectoHabilidades);
-
-// ==========================================
-// 4. CLIENT SIDE VANILLA PORTFOLIO GRID FILTER
-// ==========================================
-document.querySelectorAll(".filter-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        const filterValue = btn.getAttribute("data-filter");
-
-        document.querySelectorAll(".image-container .box").forEach(item => {
-            if (filterValue === "all" || item.classList.contains(filterValue)) {
-                item.style.display = "block";
-                setTimeout(() => { item.style.opacity = "1"; item.style.transform = "scale(1)"; }, 20);
-            } else {
-                item.style.opacity = "0";
-                item.style.transform = "scale(0.85)";
-                setTimeout(() => { item.style.display = "none"; }, 300);
-            }
-        });
-    });
-});
-
-// ==========================================
-// 5. INTERACTIVE GLITTER PARTICLE ENGINE
-// ==========================================
-const canvas = document.getElementById("energyCanvas");
-const ctx = canvas.getContext("2d");
-
-let mouse = { x: null, y: null, radius: 120 };
-
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
-
-window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-window.addEventListener("touchmove", (e) => { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }, { passive: true });
-window.addEventListener("mouseleave", () => { mouse.x = null; mouse.y = null; });
-window.addEventListener("touchend", () => { mouse.x = null; mouse.y = null; });
-
-let particles = [];
-const baseCount = window.innerWidth < 768 ? 40 : 90;
-
-class Particle {
-    constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.8;
-        this.vy = (Math.random() - 0.5) * 0.8;
-        this.size = Math.random() * 2 + 0.5;
-        this.opacity = Math.random() * 0.8 + 0.2;
-        this.twinkleSpeed = Math.random() * 0.01 + 0.005;
-    }
-
-    draw() {
-        ctx.save();
-        ctx.globalAlpha = this.opacity;
-        ctx.fillStyle = document.body.classList.contains("light-mode") ? "#0076a3" : "#00d2ff";
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-    }
-
-    update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        this.opacity += this.twinkleSpeed;
-        if (this.opacity > 1 || this.opacity < 0.2) {
-            this.twinkleSpeed *= -1;
-        }
-
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-
-        if (mouse.x !== null && mouse.y !== null) {
-            let dx = mouse.x - this.x;
-            let dy = mouse.y - this.y;
-            let distance = Math.sqrt(dx * dx + dy * dy);
-            
-            if (distance < mouse.radius) {
-                let force = (mouse.radius - distance) / mouse.radius;
-                let pushX = (dx / distance) * force * 2;
-                let pushY = (dy / distance) * force * 2;
-                
-                this.x -= pushX;
-                this.y -= pushY;
-            }
-        }
-    }
-}
-
-function initParticles() {
-    particles = [];
-    for (let i = 0; i < baseCount; i++) {
-        particles.push(new Particle());
-    }
-}
-initParticles();
-
-function animateParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(p => {
-        p.update();
-        p.draw();
-    });
-    requestAnimationFrame(animateParticles);
-}
-animateParticles();
-
-// ==========================================
-// 6. BACKGROUND MUSIC AUTOPLAY SAFETY FALLBACK
-// ==========================================
-window.addEventListener("click", () => {
-    const audio = document.getElementById("bgMusic");
-    if(audio && audio.paused) {
-        audio.play().catch(() => {/* Handle modern browser silent launch constraints safely */});
-    }
-}, { once: true });
-
-
-
-// 2. Chatbot Close/Open Logic
-const bot = document.getElementById('bot-container');
-const closeBtn = document.getElementById('closeBot');
-const openChatMenu = document.getElementById('openChatMenu');
-const menuDropdown = document.getElementById('menuDropdown');
-
-closeBtn.addEventListener('click', () => bot.classList.add('bot-hidden'));
-openChatMenu.addEventListener('click', () => {
-  bot.classList.remove('bot-hidden');
-  menuDropdown.classList.remove('show');
-});
-
-// 3. Menu & Navigation
-document.getElementById('menuBtn').addEventListener('click', () => menuDropdown.classList.toggle('show'));
-
-document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(btn.dataset.target).classList.add('active');
-  });
-});
-
-// 4. Drag Logic (Mobile)
-bot.addEventListener('touchmove', (e) => {
-  let touch = e.touches[0];
-  bot.style.left = touch.clientX - 30 + 'px';
-  bot.style.top = touch.clientY - 30 + 'px';
-  bot.style.bottom = 'auto'; bot.style.right = 'auto';
-});
+$('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),s=$('#status');
+  b.disabled=true;b.textContent='Sending…';s.textContent='';
+  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});const j=await r.json();if(!j.success)throw 0;f.reset();s.textContent='Message sent. Thank you.'}
+  catch{s.textContent='Message not sent. Check your connection or email me directly.'}
+  b.disabled=false;b.textContent='Send message'};
