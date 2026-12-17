@@ -1,8 +1,18 @@
 // Edit these lists to add skills and projects. level = bar width (%).
 const skills=[['HTML & CSS','Front end','html5',95],['JavaScript','Front end','js',85],['Firebase','Data','database',80],['GitHub / Deployment','Delivery','github',90],['UI/UX Design','Design','pen-nib',75]];
 // Replace placeholders with real work. image, demo and source are optional.
-const categories=['Web Development','AI & Automation','Android Applications','UI/UX Design','Experimental Projects'];
+const categories=['Web Development','AI & Automation','Android Applications','UI/UX Design','Experimental Projects','Web Applications','Utility Tools','Creative Projects','Personal Projects','Digital Platforms'];
 const projects=[
+ {title:'CPIM Kanaku',cat:5,demo:'https://kaviyarasan-1997.github.io/cpim-kanaku/',description:'An accounts (kanaku) project made for CPIM.'},
+ {title:'Invitation Website',cat:8,demo:'https://kaviyarasan-1997.github.io/invitation/',description:'Wedding invitation for Kaviyarasan and Monnika with venue directions, photos, themes and wishes.'},
+ {title:'Kanaku',cat:5,demo:'https://kaviyarasan-1997.github.io/Kanaku/',description:'Tamil donation ledger for committees, with a running total and PDF download.'},
+ {title:'Vote',cat:5,demo:'https://kaviyarasan-1997.github.io/Vote/',description:'Voting poll with live rankings, a winner screen and an admin login.'},
+ {title:'Find The Drawing',cat:7,demo:'https://kaviyarasan-1997.github.io/findthedrawing/',description:'Real-time multiplayer drawing and guessing game with chat.'},
+ {title:'QR Generator',cat:6,demo:'https://kaviyarasan-1997.github.io/QR-Generator/',description:'QR Studio Pro: create, customise and download QR codes for text, links, Wi-Fi, email or phone.'},
+ {title:'InfoTalkies',cat:9,demo:'https://mozhihub-localization.github.io/Infotalkies-/',description:'Digital hub for tech and AI updates, websites, apps and developer projects.'},
+ {title:'Jantar Mantar',cat:7,demo:'https://mozhihub-localization.github.io/Jantar-mantar-/',description:'Reclaim Jantar Mantar 3D, a protest-themed running game with a leaderboard (DYFI Tamil Nadu edition).'},
+ {title:'Earth',cat:7,demo:'https://mozhihub-localization.github.io/Earth-/',description:'Earth Time Tracker Pro: drag around the globe and click to check the time.'},
+ {title:'Love Calculator',cat:8,demo:'https://mozhihub-localization.github.io/Love-Calculator/',description:'A just-for-fun compatibility score from two names, in English and Tamil.'},
  {title:'Enterprise App',cat:0},{title:'Firebase Core Engine',cat:0},{title:'Automated AI System',cat:1},{title:'Cinematic UI Variant',cat:3}
 ].map(p=>({description:'Project details coming soon.',stack:'To be added',image:'',demo:'',source:'',...p}));
 
@@ -14,7 +24,7 @@ $('#skillGrid').innerHTML=skills.map(([n,g,i,l])=>`<article class="card"><i clas
 const picture=p=>p.image?`<img src="${p.image}" alt="${p.title}" loading="lazy">`:'<div class="ph mono">Preview coming soon</div>';
 function show(f){
   const list=projects.filter(p=>f<0||p.cat===f);
-  $('#projectGrid').innerHTML=list.map(p=>`<button class="card" data-i="${projects.indexOf(p)}">${picture(p)}<h3>${p.title}</h3><p>${categories[p.cat]}</p></button>`).join('')||'<p>No projects in this category yet.</p>';
+  $('#projectGrid').innerHTML=list.map(p=>p.demo?`<article class="card"><div class="ph mono">${p.title}</div><h3>${p.title}</h3><p class="mono">${categories[p.cat]}</p><p>${p.description}</p><a class="btn" href="${p.demo}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${p.title}">Visit Project</a></article>`:`<button class="card" data-i="${projects.indexOf(p)}">${picture(p)}<h3>${p.title}</h3><p>${categories[p.cat]}</p></button>`).join('')||'<p>No projects in this category yet.</p>';
 }
 ['All',...categories].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.className=i?'':'active';b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.toggle('active',x===b));show(i-1)};$('#filters').append(b)});
 show(-1);
