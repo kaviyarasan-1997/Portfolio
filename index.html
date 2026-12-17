@@ -1,249 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>T. Kaviarasan | Portfolio</title>
-    
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T. Kaviarasan | Full Stack Developer</title>
+<meta name="description" content="T. Kaviarasan, full stack developer in Mayiladuthurai building web applications, bots and digital experiences.">
+<meta property="og:title" content="T. Kaviarasan | Full Stack Developer"><meta property="og:description" content="Engineering ideas into digital reality."><meta property="og:type" content="website"><meta property="og:image" content="images/about.webp">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body class="dark-mode">
-
-    <!-- Background Audio & Interactive Canvas -->
-    <audio id="bgMusic" autoplay loop>
-        <source src="audio/master.mp3" type="audio/mp3">
-    </audio>
-    <canvas id="energyCanvas"></canvas>
-
-    <!-- Header & Navigation -->
-    <div class="contenedor-header">
-        <header>
-            <div class="logo">
-                <a href="#home">Kaviarasan<span>.</span></a>
-            </div>
-            
-            <nav id="nav">
-                <ul>
-                    <li><a href="#home" onclick="seleccionar()">HOME</a></li>
-                    <li><a href="#about" onclick="seleccionar()">ABOUT</a></li>
-                    <li><a href="#services" onclick="seleccionar()">SERVICES</a></li>
-                    <li><a href="#portfolio" onclick="seleccionar()">PORTFOLIO</a></li>
-                    <li><a href="#contact" onclick="seleccionar()">CONTACT</a></li>
-                </ul>
-            </nav>
-
-            <!-- Day/Night Sliding Switch Container -->
-            <div class="theme-switch-container">
-                <i class="fas fa-sun sun-icon"></i>
-                <label class="switch">
-                    <input type="checkbox" id="theme-slider" onchange="toggleTheme(this)">
-                    <span class="slider round"></span>
-                </label>
-                <i class="fas fa-moon moon-icon"></i>
-            </div>
-
-            <!-- Hamburger Icon for Phone View -->
-            <div class="nav-responsive" onclick="mostrarOcultarMenu()">
-                <i class="fas fa-bars" id="menu-icon"></i>
-            </div>
-        </header>
-    </div>
-
-    <!-- Home Section -->
-    <section class="home" id="home">
-        <div class="image">
-            <img src="images/1787638320208.png" alt="Kaviarasan Profile">
-        </div>
-        <div class="content">
-            <span class="hello">Hello,</span>
-            <h3>I'M <span>T. Kaviarasan</span></h3>
-            <h2>M.Sc. | Full Stack Developer</h2>
-            <p>Passionate about building robust web applications, automated AI bots, and cinematic digital experiences. I create highly responsive business portals and portfolio infrastructures optimized for all devices.</p>
-            <a href="#about" class="btn">About Me</a>
-        </div>
-    </section>
-
-    <!-- About & Skills Section -->
-    <section class="about" id="about">
-        <h1 class="heading"> About <span>Me</span> </h1>
-        <div class="row">
-            
-            <!-- Timeline Cards -->
-            <div class="box">
-                <h3 class="title"><i class="fas fa-briefcase"></i> Experience & Education</h3>
-                <div class="exp-box">
-                    <h3>Full Stack Developer</h3>
-                    <span class="company">Smarty Chip | Present</span>
-                    <p>Managing complete software life-cycles, structuring server architectures, and designing front-end user dashboards.</p>
-                </div>
-                <div class="exp-box">
-                    <h3>Master of Science (M.Sc.)</h3>
-                    <span class="company">Computer Science Graduate</span>
-                    <p>Advanced computing, database engineering analytics, and application performance scaling paradigms.</p>
-                </div>
-            </div>
-
-            <!-- Custom Skills Block -->
-            <div class="box" id="skills">
-                <h3 class="title"><i class="fas fa-code"></i> Technical Power</h3>
-                
-                <div class="skill"><span>HTML & CSS</span><div class="barra-skill"><div class="progreso htmlcss"></div></div></div>
-                <div class="skill"><span>JavaScript (ES6+)</span><div class="barra-skill"><div class="progreso javascript"></div></div></div>
-                <div class="skill"><span>Firebase DB</span><div class="barra-skill"><div class="progreso firebase"></div></div></div>
-                <div class="skill"><span>GitHub / Deployment</span><div class="barra-skill"><div class="progreso github"></div></div></div>
-                <div class="skill"><span>UI/UX Interface Work</span><div class="barra-skill"><div class="progreso design"></div></div></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <h1 class="heading"> My <span>Services</span> </h1>
-        <div class="box-container">
-            <div class="box">
-                <i class="fas fa-laptop-code"></i>
-                <h3>Web Applications</h3>
-                <p>Fully responsive, custom-coded web environments with fast delivery speeds.</p>
-            </div>
-            <div class="box">
-                <i class="fas fa-robot"></i>
-                <h3>Automation Bots</h3>
-                <p>Smart auto-reply bots built to simplify operations and elevate user engagement profiles.</p>
-            </div>
-            <div class="box">
-                <i class="fas fa-paint-brush"></i>
-                <h3>Visual Layouts</h3>
-                <p>High-end cinematic designs, graphic presentation decks, and premium asset edits.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Filter System -->
-    <section class="portfolio" id="portfolio">
-        <h1 class="heading"> My <span>Portfolio</span> </h1>
-        
-        <div class="button-container">
-            <div class="btn filter-btn active" data-filter="all">All</div>
-            <div class="btn filter-btn" data-filter="code">Code</div>
-            <div class="btn filter-btn" data-filter="design">Design</div>
-            <div class="btn filter-btn" data-filter="bots">Bots</div>
-        </div>
-
-        <div class="image-container">
-            <div class="box code">
-                <img src="images/img1.jpg" alt="Project Hub">
-                <div class="info"><h3>Enterprise App</h3></div>
-            </div>
-            <div class="box design">
-                <img src="images/img2.jpg" alt="Asset System">
-                <div class="info"><h3>Cinematic UI Variant</h3></div>
-            </div>
-            <div class="box bots">
-                <img src="images/img3.jpg" alt="AI Agent">
-                <div class="info"><h3>Automated AI System</h3></div>
-            </div>
-            <div class="box code">
-                <img src="images/img4.jpg" alt="Firebase App">
-                <div class="info"><h3>Firebase Core Engine</h3></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Form Section -->
-    <section class="contact" id="contact">
-        <h1 class="heading"> Contact <span>Me</span> </h1>
-        <div class="box-container">
-            <div class="box">
-                <i class="fas fa-envelope"></i>
-                <h3>Email Connection</h3>
-                <p>kaviyarasan@mozhohub.com</p>
-            </div>
-            <div class="box">
-                <i class="fas fa-map-marker-alt"></i>
-                <h3>Current Station</h3>
-                <p>Mayiladuthurai, Tamil Nadu, India</p>
-            </div>
-        </div>
-
-        <div class="row">
-          
-<form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
-    <!-- Web3Forms Access Key -->
-    <input type="hidden" name="access_key" value="5e51a205-46d1-4db6-916f-0703efb327ab">
- 
-    <div class="inputBox">
-        <!-- 'name="name"' add panni iruken -->
-        <input type="text" name="name" placeholder="Name" required>
-        
-        <!-- 'name="email"' add panni iruken -->
-        <input type="email" name="email" placeholder="Email" required>
-    </div>
-    
-    <!-- 'name="subject"' add panni iruken -->
-    <input type="text" name="subject" placeholder="Subject">
-    
-    <!-- 'name="message"' add panni iruken -->
-    <textarea name="message" cols="30" rows="8" placeholder="Message Details" required></textarea>
-    
-    <button type="submit" class="btn">Send Dispatch <i class="fas fa-paper-plane"></i></button>
-</form>
-
-        </div>
-    </section>
-
-    <!-- Footer Space -->
-    <div class="footer">
-        Engineered by <span>T. Kaviarasan</span> | All Rights Reserved &copy; 2026
-    </div>
-
-    <!-- Chatbot Initialization -->
-    
-  <div id="bot-container" class="draggable-bot">
-    <div class="bot-header">
-      <button id="closeBot" class="close-bot-btn">&times;</button>
-    </div>
-<!------bot----->
- <div align="center" class="container">
-    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<canvas id="energyCanvas" aria-hidden="true"></canvas><div id="progress"></div><div id="cursor" aria-hidden="true"></div>
+<header><a class="logo" href="#home">Kaviarasan</a><nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+<button id="theme" aria-label="Switch theme"><i class="fas fa-circle-half-stroke"></i></button>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars"></i></button></header>
+<main>
+<section id="home" class="hero"><div>
+<p class="mono"><span class="dot"></span>SYSTEM ONLINE <time id="clock"></time></p>
+<p>HELLO, I’M</p><h1>T. Kaviarasan</h1>
+<p class="title">Full Stack Developer | Tech Enthusiast</p>
+<p class="mono" id="role">Web application developer</p>
+<p class="tag">Engineering ideas into digital reality.</p>
+<p>I build web applications, automated bots and cinematic digital experiences that work on every device.</p>
+<a class="btn" href="#projects">Explore My Work</a> <a class="btn ghost" href="#contact">Contact Me</a>
+<p class="social"><a href="mailto:kaviyarasan@mozhohub.com" aria-label="Email"><i class="fas fa-envelope"></i></a></p></div>
+<div class="scanner"><img src="images/hero.webp" alt="Portrait of T. Kaviarasan" width="453" height="512"><span class="ring"></span><span class="ring two"></span><span class="scan"></span></div>
+<a class="cue mono" href="#about">Scroll</a></section>
+<section id="about"><h2>About me</h2><div class="split"><img class="photo" src="images/about.webp" alt="Typographic portrait of T. Kaviarasan" loading="lazy" width="720" height="900"><div><p>M.Sc. | Full Stack Developer | Technology Enthusiast. I work on software and web applications, explore AI and automation, design interfaces and enjoy experimenting with technology to solve problems.</p><ol class="timeline"><li><small class="mono">Present</small><h3>Full Stack Developer, Smarty Chip</h3><p>Managing complete software life cycles, structuring server architectures and designing front-end user dashboards.</p></li><li><small class="mono">Education</small><h3>M.Sc., Computer Science</h3><p>Advanced computing, database engineering analytics and application performance scaling.</p></li></ol></div></div></section>
+<section id="skills"><h2>Engineering dashboard</h2><div class="grid" id="skillGrid"></div></section>
+<section id="projects"><h2>Invention lab</h2><div id="filters" class="filters"></div><div class="grid" id="projectGrid"></div></section>
+<section id="services"><h2>Services</h2><div class="grid"><article class="card"><i class="fas fa-layer-group" aria-hidden="true"></i><h3>Full stack web development</h3><p>Front end, data and deployment built as one system.</p></article><article class="card"><i class="fas fa-cubes" aria-hidden="true"></i><h3>Custom web applications</h3><p>Dashboards and business portals shaped around your workflow.</p></article><article class="card"><i class="fas fa-robot" aria-hidden="true"></i><h3>AI and automation</h3><p>Chat assistants and auto-reply bots for routine tasks.</p></article><article class="card"><i class="fas fa-mobile-screen" aria-hidden="true"></i><h3>Responsive websites</h3><p>Layouts that work from phones to large displays.</p></article><article class="card"><i class="fas fa-pen-ruler" aria-hidden="true"></i><h3>UI/UX design</h3><p>Clear interfaces, visual layouts and presentation assets.</p></article><article class="card"><i class="fas fa-microchip" aria-hidden="true"></i><h3>Digital technology solutions</h3><p>Help choosing and setting up the right tools.</p></article></div></section>
+<section id="contact"><h2>Contact</h2><p><a href="mailto:kaviyarasan@mozhohub.com">kaviyarasan@mozhohub.com</a><br>Mayiladuthurai, Tamil Nadu, India</p>
+<form id="form" action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="5e51a205-46d1-4db6-916f-0703efb327ab"><input type="checkbox" name="botcheck" hidden tabindex="-1">
+<label>Name<input name="name" required autocomplete="name"></label><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Subject<input name="subject"></label><label>Message<textarea name="message" rows="6" required></textarea></label>
+<button class="btn">Send message</button><p id="status" role="status"></p></form></section>
+</main>
+<footer>Engineered by T. Kaviarasan © 2026 <a href="#home">Back to top</a></footer>
+<dialog id="modal"><div id="modalBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
     <df-messenger 
      intent="welcome"  
      chat-title="Kavin Assistant" 
      agent-id="5b378a03-accb-407c-8e12-e15b8602d3cd" 
      language-code="en" 
      chat-icon="images/bot.png"
-     chat-icon-size="80px">
-  <style>
-        df-messenger {
-          --df-messenger-bot-message: #fff;
-          --df-messenger-button-titlebar-color: #0036C;
-          --df-messenger-button-titlebar-color:#0036C;
-          --df-messenger-chat-background-color:#A9A9A9;
-          --df-messenger-font-color: #000;
-          --df-messenger-send-icon: #00adff;
-          --df-messenger-user-message: #9FE2BF;
-          --df-messenger-chip-border-color:#008000;
-          --df-messanger-chat-icon-size:140px;
-        }
-       {
-          position: fixed;
-          bottom: 20px;
-          right: 20px;
-          z-index: 9999;
-       }
-
-        /* Enforce Window Height */
-        df-messenger::part(chat-window) {
-          height: 500px !important;
-          max-height: 80vh !important;
-        }
-   </style>
+     chat-icon-size="60px">
+  
       
     </df-messenger>
-<!---End Bot---->
-
-
-    <script src="js/script.js"></script>
-</body>
-</html>
+<script src="js/script.js"></script>
+</body></html>
